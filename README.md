@@ -50,6 +50,15 @@ For several patients, give each one a `labels` folder under its own name
 If they are not registered, tumors are matched by size rank instead of by position, and the log shows a
 `not on a common grid` warning. Size-rank matching is fine for a single tumor but can mix up tumors when there are several.
 
+To check the masks before tracking, run:
+
+```bash
+python check_tumor_data.py --seg-dir data/labels --output-prefix output/data_quality_report
+```
+
+It writes `output/data_quality_report.txt` (and `.csv`), which lists empty, corrupt or non-binary masks,
+scans on different grids, dates that cannot be read, and long gaps between visits.
+
 ## 3. Run
 
 ```bash
@@ -129,6 +138,7 @@ python plot_tumor_volume.py --input-csv output/labels/tumor_volumes.csv --output
 | `run_tracking.sh` | Runs tracking and plotting for one patient or a folder of patients |
 | `tumor_tracking.py` | Tracking and volumes |
 | `plot_tumor_volume.py` | Volume-over-time plots |
+| `check_tumor_data.py` | Checks the masks before tracking |
 | `requirements.txt` | Python packages |
 
 ## License
