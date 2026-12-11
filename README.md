@@ -59,6 +59,44 @@ python check_tumor_data.py --seg-dir data/labels --output-prefix output/data_qua
 It writes `output/data_quality_report.txt` (and `.csv`), which lists empty, corrupt or non-binary masks,
 scans on different grids, dates that cannot be read, and long gaps between visits.
 
+### Optional: preprocess the scans like BraTS
+
+The scripts in [`preprocessing/`](preprocessing/) bring raw scans as close as possible to the BraTS format,
+so that a BraTS-trained segmentation model sees familiar input and all scans of a patient share one grid.
+For each scan date they:
+
+1. correct the bias field (N4),
+2. register all modalities of that date to one reference modality, then rigidly to the SRI24 atlas
+   (1 mm isotropic, 240 × 240 × 155, LPS),
+3. skull-strip with HD-BET and apply the same brain mask to every modality and to the label,
+4. write the result in nnU-Net format (`imagesTr/`, `labelsTr/`, `dataset.json`), with a report and a verification check.
+
+Install (antspyx needs Python 3.10–3.13, not 3.14):
+
+```bash
+pip install -r requirements-preprocess.txt
+./preprocessing/setup_hdbet_venv.sh      # once: HD-BET in its own venv (.hdbet_venv/), checks the GPU
+```
+
+Name the scans `<modality>_YYYY_MM.nii.gz` with modality `t1`, `t1ce`, `t2` or `flair`
+(BraTS 2023 names `t1n`, `t1c`, `t2w`, `t2f` also work), for example `flair_2021_04.nii.gz`.
+Labels keep the `tumor_YYYY-MM.nii.gz` names and are matched to the FLAIR scan of the same date.
+Then, from the repository root:
+
+```bash
+source .venv/bin/activate
+./preprocessing/run_check_brats_format.sh data/images      # optional: how far the scans are from BraTS
+./preprocessing/run_preprocess_brats.sh data/images output/brats_preprocessed data/labels
+```
+
+All three folders are optional and default to the ones shown. Other settings are at the top of
+`run_preprocess_brats.sh`. On a CPU, HD-BET takes about 1–2 h per scan, so use a GPU machine for real data.
+The atlas is downloaded to `templates/sri24/` on first use.
+
+The preprocessed labels are in `output/brats_preprocessed/labelsTr/` (`case_YYYY_MM.nii.gz`)
+and can go straight into the tracker. Copy them to a folder named after the patient first,
+because the folder name becomes the patient ID.
+
 ## 3. Run
 
 ```bash
@@ -139,7 +177,9 @@ python plot_tumor_volume.py --input-csv output/labels/tumor_volumes.csv --output
 | `tumor_tracking.py` | Tracking and volumes |
 | `plot_tumor_volume.py` | Volume-over-time plots |
 | `check_tumor_data.py` | Checks the masks before tracking |
+| `preprocessing/` | Optional BraTS-style preprocessing (registration to SRI24, skull-stripping) |
 | `requirements.txt` | Python packages |
+| `requirements-preprocess.txt` | Extra packages for `preprocessing/` |
 
 ## License
 
