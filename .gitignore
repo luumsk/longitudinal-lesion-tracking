@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# patient data and results must never be committed
+*.nii
+*.nii.gz
+*.csv
+*.png
+output/

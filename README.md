@@ -1,0 +1,119 @@
+# Brain tumor tracking
+
+Follows each tumor of a patient across follow-up MRI scans and measures its volume at every visit.
+Input: one binary tumor mask per scan date. Output: a table of tumor volumes over time and one plot per tumor.
+
+## 1. Install
+
+You need Python 3.9 or newer.
+
+```bash
+git clone -b tumor-tracking --single-branch git@github.com:luumsk/BrainMetaSeg.git tumor-tracking
+cd tumor-tracking
+
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+`run_tracking.sh` uses `.venv` on its own if it exists, so after installing you do not need to activate it again.
+
+## 2. Prepare the input
+
+Each patient has one folder with one mask per scan (`.nii.gz`, tumor = non-zero, background = 0).
+The scan date must be in the file name as `YYYY-MM` or `YYYY_MM` right before `.nii.gz`:
+
+```
+masks/                       <- INPUT_DIR (a folder of patients) ...
+├── patient01/               <- ... or one patient folder on its own
+│   ├── tumor_2021-04.nii.gz
+│   ├── tumor_2021-09.nii.gz
+│   └── tumor_2022-03.nii.gz
+└── patient02/
+    └── ...
+```
+
+**Register the scans of a patient to one grid** (same image size and orientation) before tracking.
+If they are not registered, tumors are matched by size rank instead of by position, and the log shows a
+`not on a common grid` warning. Size-rank matching is fine for a single tumor but can mix up tumors when there are several.
+
+## 3. Run
+
+```bash
+./run_tracking.sh INPUT_DIR OUTPUT_DIR
+```
+
+Example:
+
+```bash
+./run_tracking.sh /data/masks /data/results
+```
+
+Options for the tracker go after `--`:
+
+```bash
+./run_tracking.sh /data/masks /data/results -- --min-volume-mm3 50 --drop-single-timepoint-tracks
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--min-volume-mm3` | 20 | Ignore blobs smaller than this (noise) |
+| `--drop-single-timepoint-tracks` | off | Remove tumors that appear in only one scan |
+| `--match-centroid-threshold-mm` | 10 | Max distance between tumor centres to count as the same tumor |
+| `--match-surface-threshold-mm` | 5 | Max distance between tumor edges to count as the same tumor |
+| `--connectivity` | 26 | 6, 18 or 26: how voxels are joined into one tumor |
+| `--filename-pattern` | `(?P<date>\d{4}[-_]\d{2})\.nii\.gz$` | Regex to read the date, if your files are named differently |
+
+`python tumor_tracking.py --help` lists all options.
+On Windows without bash, run the two Python scripts directly (see [Run the steps by hand](#run-the-steps-by-hand)).
+
+## 4. Output
+
+For each patient, in `OUTPUT_DIR/<patient_id>/`:
+
+| File | Content |
+|---|---|
+| `tumor_volumes.csv` | One row per tumor per scan |
+| `plots/tumor_volume_<tumor_id>.png` | Volume over time for one tumor (with only one tumor: `plots/tumor_volume.png`) |
+| `plots/tumor_volume_<tumor_id>.txt` | The same as a text table |
+| `connected_components/<date>_cc.nii.gz` | Label map per scan: each tumor has its own number (open next to the MRI in ITK-SNAP or 3D Slicer) |
+
+Main columns of `tumor_volumes.csv`:
+
+| Column | Meaning |
+|---|---|
+| `tumor_id` | Same tumor across scans, e.g. `patient01_T0001` |
+| `date` | Scan date |
+| `volume_cm3`, `volume_mm3` | Tumor volume (1 cm³ = 1 mL) |
+| `volume_change_pct` | Change since the previous scan |
+| `is_new_tumor` | The tumor first appears at this scan |
+| `is_single_timepoint_track` | Seen in one scan only (often noise) |
+| `centroid_*_mm`, `bbox_*` | Position and bounding box |
+
+The plot marks the **nadir** (the lowest volume so far) and a progression line at nadir + 40 % (RANO-BM style).
+Scans above that line are flagged. Change it with `python plot_tumor_volume.py ... --progression-threshold 0.25`.
+
+## How it works
+
+1. **Find tumors.** Each mask is split into connected blobs. Blobs below `--min-volume-mm3` are dropped.
+   Volume uses each file's own voxel size.
+2. **Match tumors between scans.** Tumors in consecutive scans are paired with the Hungarian algorithm
+   using overlap, Dice, and the distance between centres and edges.
+3. **Build tracks.** Paired tumors share a `tumor_id`. An unpaired tumor starts a new track.
+   A track ends at the first scan where the tumor is not found (it is not resumed later).
+
+## Run the steps by hand
+
+```bash
+python tumor_tracking.py --seg-dir masks/patient01 --output-csv results/patient01/tumor_volumes.csv --save-cc-maps
+python plot_tumor_volume.py --input-csv results/patient01/tumor_volumes.csv --output results/patient01/plots/tumor_volume.png
+```
+
+## Files
+
+| File | Role |
+|---|---|
+| `run_tracking.sh` | Runs tracking and plotting for one patient or a folder of patients |
+| `tumor_tracking.py` | Tracking and volumes |
+| `plot_tumor_volume.py` | Volume-over-time plots |
+| `requirements.txt` | Python packages |
