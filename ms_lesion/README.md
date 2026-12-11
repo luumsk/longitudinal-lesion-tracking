@@ -90,43 +90,99 @@ A lesion is `growing` when its volume rises by at least 3 mm³ **and** more than
 
 ## 4. Which lesions grow or shrink
 
-`run_tracking.sh` also runs `plot_lesion_volume.py`, which writes to `OUTPUT_DIR/<patient>/plots/`:
+`run_tracking.sh` also draws the plots below (`plot_lesion_tracks.py` and `plot_lesion_volume.py`).
+They go to `OUTPUT_DIR/<patient>/plots/`, one set per patient with two or more timepoints:
 
 | File | Content |
 |---|---|
-| `lesion_tracks.png` | The figure at the top of this page: lesion outlines on one slice and their volume over time (up to 8 lesions) |
-| `lesion_changes.png` | Overview: one row per lesion, one column per timepoint, each cell coloured by its change label, with the volume |
-| `lesion_changes.csv` | One row per lesion: first and last volume, change, and the overall trend |
-| `lesion_volume_<global_lesion_id>.png` | One lesion: zoomed MRI crop at every timepoint and its volume over time |
+| `lesion_tracks.png` | Patient figure: lesion outlines on one slice and their volume over time (the figure at the top of this page) |
+| `lesion_changes.png` | Overview of all lesions of the patient: which grow, shrink, stay or disappear |
+| `lesion_changes.csv` | The same as a table: one row per lesion |
+| `lesion_volume_<global_lesion_id>.png` | One lesion: zoomed MRI at every timepoint and its volume over time |
 | `lesion_volume_<global_lesion_id>.txt` | The same as a text table |
 
 `OUTPUT_DIR/all_lesion_changes.csv` combines all patients.
 
+### How to read the outputs
+
+Start with `lesion_changes.png` to see which lesions changed. Then open `lesion_volume_<id>.png` of a lesion to look at it
+on the MRI. `lesion_tracks.png` gives the picture of the whole patient.
+
+**Colours.** The same colours are used everywhere:
+
+| Colour | Label | Meaning |
+|---|---|---|
+| blue | `new` | First timepoint at which the lesion is seen (at `T1` every lesion is `new`) |
+| red | `growing` | Volume rose by at least 3 mm³ **and** more than 25 % since the previous timepoint |
+| grey | `stable` | Smaller change than that |
+| green | `shrinking` | Volume fell by at least 3 mm³ **and** more than 25 % since the previous timepoint |
+| black | `disappeared` | Seen at the previous timepoint, not found at this one |
+
+**`lesion_tracks.png`: the patient at a glance.** Left: one axial FLAIR slice per timepoint, chosen to show the most lesions
+that are present at every timepoint. A coloured outline is one lesion, with the same colour at every timepoint. Grey outlines are
+other lesions, not followed on this slice. Right: the volume of each coloured lesion over time, on a log scale, so a lesion
+that doubles rises by the same height whether it is small or large. The label at the right is the lesion number and its
+change from the first to the last timepoint it is seen (red: more than +25 %, green: more than −25 %, grey: in between).
+`gone` means it was not found at the last timepoint. Up to 8 lesions are shown (the largest on the slice).
+Lesions that are not on this slice are not shown: see the overview for all of them.
+
+**`lesion_changes.png`: all lesions of the patient.** One row per lesion, one column per timepoint. The cell colour is the
+change label at that timepoint and the number is the volume in mm³. An empty cell means the lesion is not there
+(not yet appeared, or gone). Rows are sorted: growing, shrinking, stable, disappeared, then lesions seen at one timepoint
+only. The text on the right is the overall trend, from the first to the last timepoint seen.
+
 ![Overview of which lesions of patient P2 grow, shrink or disappear](../assets/ms_lesion_changes_example.png)
 
-*Overview of patient P2. Lesions are sorted growing first, then shrinking, stable, disappeared and seen once.
-The right column compares the first and the last timepoint at which the lesion is seen.*
+*Patient P2. The top six lesions (L0012 to L0004) grew over the four timepoints, L0007 shrank by half, L0009 disappeared after T2.
+L0005 is `stable` overall (+5 %) although it grew, then shrank in between.*
+
+**`lesion_volume_<id>.png`: one lesion.** Top: a 40 mm crop of the FLAIR around the lesion at every timepoint, on the same
+slice. The orange outline is the lesion, grey outlines are other lesions nearby, and the frame colour is the change label.
+`not found` means the lesion is not there at that timepoint. Bottom: its volume, with the change since the previous
+timepoint above each point.
 
 ![One lesion of patient P2 over four timepoints](../assets/ms_lesion_volume_example.png)
 
-*One lesion (P2_L0012) over time: the frame and point colours are its change label at each timepoint,
-the numbers its change since the previous timepoint.*
+*P2_L0012 grew from T1 to T2 (+75 %), shrank at T3 (−28 %) and is stable at T4 (+20 %, below the 25 % threshold).*
 
-`overall_trend` in `lesion_changes.csv`:
+**`lesion_changes.csv` and `all_lesion_changes.csv`.** One row per lesion:
 
-| Value | Meaning |
+| Column | Meaning |
 |---|---|
-| `growing` / `shrinking` | From the first to the last timepoint seen, the volume changed by at least 3 mm³ **and** more than 25 % |
-| `stable` | Seen at the last timepoint, with a smaller change |
-| `disappeared` | Seen at two or more timepoints, but not at the last one |
-| `single timepoint` | Seen once only |
+| `global_lesion_id` | Lesion, e.g. `P2_L0012`: the same as in `lesion_tracks_long.csv` and in the file names of the plots |
+| `first_timepoint`, `last_timepoint` | First and last timepoint at which the lesion is seen |
+| `n_timepoints_seen` | Number of timepoints at which it is seen |
+| `first_volume_mm3`, `last_volume_mm3`, `max_volume_mm3` | Volume at the first and last timepoint seen, and the largest |
+| `change_mm3`, `change_pct` | Last minus first volume, in mm³ and in % of the first |
+| `overall_trend` | `growing` / `shrinking`: changed by at least 3 mm³ **and** more than 25 % from first to last; `stable`: smaller change; `disappeared`: seen at two or more timepoints but not at the last; `single timepoint`: seen once only |
 
-Per-lesion figures are made for lesions seen at two or more timepoints (`--min-timepoints`), and need the
-FLAIR images (`--data-root`). Without images, or with `PLOTS=overview ./ms_lesion/run_tracking.sh`, only the overview
-is written. `PLOTS=none` skips plotting. To plot again, or after `run_lesion_profile.sh`:
+For example, to list the lesions that grew in all patients, largest change first:
+
+```python
+import pandas as pd
+
+changes = pd.read_csv("output/lesion_tracking/all_lesion_changes.csv")
+print(changes[changes.overall_trend == "growing"].sort_values("change_mm3", ascending=False))
+```
+
+**Read with care.**
+
+- A lesion is defined by its mask. Two lesions that touch at one timepoint become one lesion there, and the tracker does
+  not handle merges and splits. A very large jump (several hundred %) or a lesion that is large, then small, then large again
+  is often a merge or a split, not real growth: look at it on the MRI (`lesion_volume_<id>.png` or `visualize.py`).
+- Changes of a few mm³ (a few voxels) are within segmentation noise; this is why both thresholds (3 mm³ and 25 %) are needed.
+- A lesion seen at one timepoint only (`single timepoint`) can be a real new or vanished lesion, or a segmentation
+  difference. `find_to_check.py` lists such lesions for review.
+
+### Options
+
+Per-lesion figures are made for lesions seen at two or more timepoints (`--min-timepoints`) and need the FLAIR images
+(`--data-root`). `PLOTS=overview ./ms_lesion/run_tracking.sh` writes only the overview (faster), `PLOTS=none` no plots.
+To plot again, or after `run_lesion_profile.sh`:
 
 ```bash
-python ms_lesion/plot_lesion_volume.py --tracking-dir OUTPUT_DIR --data-root DATA_ROOT            # all patients
+python ms_lesion/plot_lesion_tracks.py --tracking-dir OUTPUT_DIR --data-root DATA_ROOT            # patient figures
+python ms_lesion/plot_lesion_volume.py --tracking-dir OUTPUT_DIR --data-root DATA_ROOT            # overview and lesions
 python ms_lesion/plot_lesion_volume.py --tracking-dir OUTPUT_DIR --data-root DATA_ROOT \
     --lesion-id P2_L0012                                                                          # one lesion
 ```
@@ -159,17 +215,33 @@ and for each patient in `OUTPUT_DIR/<patient>/`:
 | `cluster` | KMeans with 2 groups on standardized volume, contrast and sharpness, fitted on all lesions of the run. 0 = the group with the smaller mean volume. Empty when contrast is empty |
 | `global_lesion_id` | Same lesion across timepoints, as in `lesion_tracks_long.csv` |
 
-The profile of all 53 MSLesSeg training patients (2,688 lesions) is in
-[`output/lesion_profile/lesion_profile.csv`](../output/lesion_profile/lesion_profile.csv).
+The profile of all 53 MSLesSeg training patients (2,688 lesions) is on [Zenodo](https://doi.org/10.5281/zenodo.25095312)
+(`lesion_profile/lesion_profile.csv`, see [Results on MSLesSeg](#results-on-mslesseg)).
 
 ## Results on MSLesSeg
 
-Both scripts have been run on the MSLesSeg training set. The tables and figures are committed (the NIfTI maps are not):
+Both scripts have been run on the MSLesSeg training set. The tables and figures are on Zenodo:
+[doi:10.5281/zenodo.25095312](https://doi.org/10.5281/zenodo.25095312). Download the archive (38 MB) and unzip it into `output/`, to get the same layout
+as a run of the scripts. Run from the repository root:
 
-- [`output/lesion_tracking/`](../output/lesion_tracking/): tracks, matches and plots of the 25 patients with two or more
-  timepoints (the 28 with one timepoint are skipped). [`all_lesion_changes.csv`](../output/lesion_tracking/all_lesion_changes.csv)
-  lists the overall trend of all 1,030 lesions: 151 growing, 126 shrinking, 128 stable, 54 disappeared, 571 seen once.
-- [`output/lesion_profile/`](../output/lesion_profile/): the lesion profile of all 53 patients.
+```bash
+curl -L -o MSLesSeg_lesion_tracking_results.zip \
+    "https://zenodo.org/records/25095312/files/MSLesSeg_lesion_tracking_results.zip?download=1"
+unzip MSLesSeg_lesion_tracking_results.zip -d output     # -> output/lesion_tracking/, output/lesion_profile/
+```
+
+It contains:
+
+- `lesion_tracking/`: tracks, matches and plots of the 25 patients with two or more timepoints
+  (the 28 with one timepoint are skipped). `all_lesion_changes.csv` lists the overall trend of all 1,030 lesions:
+  151 growing, 126 shrinking, 128 stable, 54 disappeared, 571 seen once.
+- `lesion_profile/`: the lesion profile of all 53 patients.
+
+These results are derived from the MSLesSeg dataset (Guarnera et al., 2025,
+[doi:10.6084/m9.figshare.27919209](https://doi.org/10.6084/m9.figshare.27919209)), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are shared under the same licence: the lesion masks were
+split into connected lesions, tracked over time and measured; the images and masks themselves are not included.
+If you use them, please cite the MSLesSeg dataset and paper as well as the Zenodo record ([doi:10.5281/zenodo.25095312](https://doi.org/10.5281/zenodo.25095312)).
 
 `lesion_profile.py` uses 6-connectivity by default, so `lesion_id`, volume, contrast and sharpness are the same
 as in the SmallLesionMRI lesion profile. The clusters depend on which lesions are in the run, so run all patients together

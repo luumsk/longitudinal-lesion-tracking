@@ -49,16 +49,30 @@ for the input layout, options and outputs.
 brain_tumor/                  brain tumor tracking (and optional BraTS-style preprocessing)
 ms_lesion/                    MS lesion tracking and lesion profile
 assets/                       README figures
-output/lesion_tracking/       MS lesion tracks, changes and figures of the MSLesSeg training set
-output/lesion_profile/        MS lesion profile of the MSLesSeg training set
 requirements.txt              packages for both tools
 requirements-preprocess.txt   extra packages for brain_tumor/preprocessing/
 requirements-ms.txt           extra packages for the MS lesion profile, viewer and notebooks
 ```
 
-`data/`, all NIfTI files and the brain tumor outputs are in `.gitignore`, so patient data is never committed.
-Only the MS lesion results of the public MSLesSeg dataset are committed, as tables and figures.
+`data/` and `output/` are in `.gitignore`, so patient data and results are never committed.
+
+## Results on MSLesSeg
+
+The MS lesion results on the MSLesSeg training set (lesion tracks, which lesions grow or shrink, figures and the lesion
+profile; tables and figures only) are on Zenodo: [doi:10.5281/zenodo.25095312](https://doi.org/10.5281/zenodo.25095312).
+Download and unzip them into `output/` (38 MB):
+
+```bash
+curl -L -o MSLesSeg_lesion_tracking_results.zip \
+    "https://zenodo.org/records/25095312/files/MSLesSeg_lesion_tracking_results.zip?download=1"
+unzip MSLesSeg_lesion_tracking_results.zip -d output     # -> output/lesion_tracking/, output/lesion_profile/
+```
+
+[ms_lesion/README.md](ms_lesion/README.md#how-to-read-the-outputs) explains how to read them.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE).
+The MS results on Zenodo and the MS figures in `assets/` are derived from the MSLesSeg dataset
+([doi:10.6084/m9.figshare.27919209](https://doi.org/10.6084/m9.figshare.27919209), CC BY 4.0) and are shared under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); please cite MSLesSeg when you use them.
