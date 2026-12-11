@@ -10,3 +10,7 @@ __pycache__/
 output/
 data/
 !assets/*.png
+
+# preprocessing: HD-BET venv and the downloaded SRI24 atlas
+.hdbet_venv/
+templates/

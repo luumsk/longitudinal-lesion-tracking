@@ -1,0 +1,5 @@
+# Extra packages for preprocessing/ (on top of requirements.txt).
+# antspyx has no wheels for Python 3.14 yet: use Python 3.10 to 3.13.
+-r requirements.txt
+antspyx>=0.6
+certifi
