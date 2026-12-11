@@ -2,7 +2,8 @@
 
 Follows each multiple sclerosis lesion of a patient across follow-up timepoints, as in the
 MSLesSeg dataset (timepoints `T1`, `T2`, `T3`, ...).
-Input: one binary lesion mask per timepoint. Output: one track per lesion with its volume and a change label at every timepoint.
+Input: one binary lesion mask per timepoint. Output: one track per lesion with its volume and a change label at every timepoint,
+and plots of which lesions grow, shrink or disappear.
 MS lesions are small and many, so the matching thresholds are tighter than for tumors.
 
 ![MS lesions of one patient followed over four timepoints](../assets/ms_lesion_tracking_example.png)
@@ -86,6 +87,48 @@ Main columns:
 A lesion is `growing` when its volume rises by at least 3 mm³ **and** more than 25 % since the previous timepoint
 (`shrinking` likewise), otherwise `stable`.
 
+## 4. Which lesions grow or shrink
+
+`run_tracking.sh` also runs `plot_lesion_volume.py`, which writes to `OUTPUT_DIR/<patient>/plots/`:
+
+| File | Content |
+|---|---|
+| `lesion_changes.png` | Overview: one row per lesion, one column per timepoint, each cell coloured by its change label, with the volume |
+| `lesion_changes.csv` | One row per lesion: first and last volume, change, and the overall trend |
+| `lesion_volume_<global_lesion_id>.png` | One lesion: zoomed MRI crop at every timepoint and its volume over time |
+| `lesion_volume_<global_lesion_id>.txt` | The same as a text table |
+
+`OUTPUT_DIR/all_lesion_changes.csv` combines all patients.
+
+![Overview of which lesions of patient P2 grow, shrink or disappear](../assets/ms_lesion_changes_example.png)
+
+*Overview of patient P2. Lesions are sorted growing first, then shrinking, stable, disappeared and seen once.
+The right column compares the first and the last timepoint at which the lesion is seen.*
+
+![One lesion of patient P2 over four timepoints](../assets/ms_lesion_volume_example.png)
+
+*One lesion (P2_L0012) over time: the frame and point colours are its change label at each timepoint,
+the numbers its change since the previous timepoint.*
+
+`overall_trend` in `lesion_changes.csv`:
+
+| Value | Meaning |
+|---|---|
+| `growing` / `shrinking` | From the first to the last timepoint seen, the volume changed by at least 3 mm³ **and** more than 25 % |
+| `stable` | Seen at the last timepoint, with a smaller change |
+| `disappeared` | Seen at two or more timepoints, but not at the last one |
+| `single timepoint` | Seen once only |
+
+Per-lesion figures are made for lesions seen at two or more timepoints (`--min-timepoints`), and need the
+FLAIR images (`--data-root`). Without images, or with `PLOTS=overview ./ms_lesion/run_tracking.sh`, only the overview
+is written. `PLOTS=none` skips plotting. To plot again, or after `run_lesion_profile.sh`:
+
+```bash
+python ms_lesion/plot_lesion_volume.py --tracking-dir OUTPUT_DIR --data-root DATA_ROOT            # all patients
+python ms_lesion/plot_lesion_volume.py --tracking-dir OUTPUT_DIR --data-root DATA_ROOT \
+    --lesion-id P2_L0012                                                                          # one lesion
+```
+
 ## Lesion profile
 
 `run_lesion_profile.sh` tracks the lesions as above and also measures each lesion on the FLAIR scan:
@@ -136,7 +179,7 @@ when comparing clusters.
 | File | Role |
 |---|---|
 | `visualize.py` | Interactive viewer (Jupyter) of all timepoints of one patient, with the lesion numbers drawn on the MRI. Needs the images as `DATA_ROOT/<patient>/<T>/<patient>_<T>_<modality>.nii.gz` |
-| `plot_lesion_tracks.py` | Figure of one patient: lesion outlines at every timepoint, coloured by track, and their volume over time (as above) |
+| `plot_lesion_tracks.py` | Figure of one patient: lesion outlines on one slice at every timepoint, coloured by track, and their volume over time (top figure) |
 | `find_to_check.py` | Lists lesions to review by hand (seen at one timepoint only, large volume change or shift, split into pieces). Reads instance masks in which a lesion keeps the same number at every timepoint |
 | `notebooks/example.ipynb` | Step-by-step walkthrough of the matching on one patient, with plots of matched pairs |
 | `notebooks/main.ipynb`, `notebooks/utils/` | Earlier version: IoU-based matching (`get_lesion_track` in `utils/utils.py`) and plotting helpers |
@@ -162,7 +205,8 @@ visualize_patient(data_root="DATA_ROOT", output_dir="OUTPUT_DIR", patient_id="P1
 
 | File | Role |
 |---|---|
-| `run_tracking.sh` | Runs `lesion_tracking.py` on the dataset |
+| `run_tracking.sh` | Runs `lesion_tracking.py` and `plot_lesion_volume.py` on the dataset |
+| `plot_lesion_volume.py` | Which lesions grow or shrink: overview per patient and one figure per lesion |
 | `lesion_tracking.py` | Lesion extraction, matching and tracks |
 | `run_lesion_profile.sh` | Runs `lesion_profile.py` for one patient or all |
 | `lesion_profile.py` | Tracking plus lesion profile (volume, contrast, sharpness, cluster) |
