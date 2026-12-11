@@ -10,6 +10,9 @@ __pycache__/
 output/
 data/
 !assets/*.png
+# published results (derived per-lesion measures, no images or masks)
+!results/
+!results/*.csv
 
 # preprocessing: HD-BET venv and the downloaded SRI24 atlas
 .hdbet_venv/

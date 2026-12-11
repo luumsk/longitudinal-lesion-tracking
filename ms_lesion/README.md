@@ -114,6 +114,9 @@ and for each patient in `OUTPUT_DIR/<patient>/`:
 | `cluster` | KMeans with 2 groups on standardized volume, contrast and sharpness, fitted on all lesions of the run. 0 = the group with the smaller mean volume. Empty when contrast is empty |
 | `global_lesion_id` | Same lesion across timepoints, as in `lesion_tracks_long.csv` |
 
+The profile of all 53 MSLesSeg training patients (2,688 lesions) is in
+[`results/MSLesSeg_lesion_profile.csv`](../results/MSLesSeg_lesion_profile.csv).
+
 `lesion_profile.py` uses 6-connectivity by default, so `lesion_id`, volume, contrast and sharpness are the same
 as in the SmallLesionMRI lesion profile. The clusters depend on which lesions are in the run, so run all patients together
 when comparing clusters.

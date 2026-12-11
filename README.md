@@ -49,6 +49,7 @@ for the input layout, options and outputs.
 brain_tumor/                  brain tumor tracking (and optional BraTS-style preprocessing)
 ms_lesion/                    MS lesion tracking and lesion profile
 assets/                       README figures
+results/                      MS lesion profile of the MSLesSeg training set
 requirements.txt              packages for both tools
 requirements-preprocess.txt   extra packages for brain_tumor/preprocessing/
 requirements-ms.txt           extra packages for the MS lesion profile, viewer and notebooks
