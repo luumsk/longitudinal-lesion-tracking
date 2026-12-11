@@ -4,7 +4,7 @@ This script visualizes all timepoints of one patient at once. It supports
 showing either all lesion connected components or one tracked lesion selected
 by its global lesion ID.
 
-Expected input structure from lesion_component_tracking.py:
+Expected input structure from lesion_tracking.py:
 
     output_dir/
         P1/

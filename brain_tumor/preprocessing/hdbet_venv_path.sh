@@ -6,4 +6,4 @@
 # (e.g. to move it onto larger storage) and every script stays in sync
 # automatically. Can also be overridden per-shell via an exported
 # HDBET_VENV_DIR env var without editing this file.
-HDBET_VENV_DIR="${HDBET_VENV_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.hdbet_venv}"
+HDBET_VENV_DIR="${HDBET_VENV_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/.hdbet_venv}"

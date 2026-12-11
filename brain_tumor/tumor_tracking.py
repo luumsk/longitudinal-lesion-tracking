@@ -20,7 +20,7 @@ small/early lesion can be the same size as a noise blob.
 
 Usage
 -----
-    python tumor_tracking.py \\
+    python brain_tumor/tumor_tracking.py \\
         --seg-dir /data/patient1/segmentations \\
         --output-csv /data/patient1/tumor_volumes.csv \\
         --save-cc-maps

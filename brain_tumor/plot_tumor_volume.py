@@ -10,7 +10,7 @@ against the lowest volume seen since baseline, not baseline itself.
 
 Usage
 -----
-    python plot_tumor_volume.py --input-csv tumor_volumes.csv
+    python brain_tumor/plot_tumor_volume.py --input-csv tumor_volumes.csv
 
 If the CSV contains more than one tumor_id, one plot (and one text summary)
 is written per tumor_id. Restrict to specific tracks with --tumor-id.

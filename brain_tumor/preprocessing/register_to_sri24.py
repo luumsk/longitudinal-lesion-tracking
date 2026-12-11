@@ -47,7 +47,7 @@ Output
 
 Usage
 -----
-    python preprocessing/register_to_sri24.py \\
+    python brain_tumor/preprocessing/register_to_sri24.py \\
         --input-dir /data/patient1/raw \\
         --output-dir /data/patient1/sri24
 
@@ -64,7 +64,7 @@ filename is derived from its scan's filename ("identical", or
 convention -- see compute_seg_metrics.py's naming schemes, same idea,
 opposite direction).
 
-    python preprocessing/register_to_sri24.py \\
+    python brain_tumor/preprocessing/register_to_sri24.py \\
         --input-dir data/images --output-dir output/registered \\
         --labels-dir data/labels --labels-naming-scheme braintracking
 """
@@ -100,7 +100,7 @@ SRI24_CITATION = (
     "Distributed (CC-BY-SA) via https://github.com/muschellij2/sri24 -- cite if you publish."
 )
 
-DEFAULT_TEMPLATE_CACHE_DIR = Path(__file__).resolve().parent.parent / "templates" / "sri24"
+DEFAULT_TEMPLATE_CACHE_DIR = Path(__file__).resolve().parents[2] / "templates" / "sri24"
 
 
 @dataclass

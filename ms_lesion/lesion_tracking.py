@@ -23,7 +23,7 @@ name contains "mask", "MASK", "label", "LABEL", "seg", or "SEG".
 
 Example:
 
-    python lesion_component_tracking.py \
+    python ms_lesion/lesion_tracking.py \
         --data-root /path/to/train \
         --output-dir /path/to/output
 """

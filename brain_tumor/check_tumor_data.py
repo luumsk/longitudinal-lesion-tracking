@@ -13,7 +13,7 @@ differs), and writes <prefix>.csv (one row per file) + <prefix>.txt
 
 Usage
 -----
-    python check_tumor_data.py --seg-dir data/labels --output-prefix output/data_quality_report
+    python brain_tumor/check_tumor_data.py --seg-dir data/labels --output-prefix output/data_quality_report
 """
 
 from __future__ import annotations

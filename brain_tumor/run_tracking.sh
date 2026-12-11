@@ -2,7 +2,7 @@
 # Track tumors across follow-up scans and plot their volume over time.
 #
 # Usage:
-#   ./run_tracking.sh INPUT_DIR OUTPUT_DIR [-- extra options for tumor_tracking.py]
+#   ./brain_tumor/run_tracking.sh INPUT_DIR OUTPUT_DIR [-- extra options for tumor_tracking.py]
 #
 # INPUT_DIR is either
 #   - one patient folder holding the dated masks (tumor_2021-04.nii.gz, ...), or
@@ -10,8 +10,8 @@
 # Results go to OUTPUT_DIR/<patient_id>/.
 #
 # Example:
-#   ./run_tracking.sh data/labels output
-#   ./run_tracking.sh data/labels output -- --min-volume-mm3 50 --drop-single-timepoint-tracks
+#   ./brain_tumor/run_tracking.sh data/labels output
+#   ./brain_tumor/run_tracking.sh data/labels output -- --min-volume-mm3 50 --drop-single-timepoint-tracks
 
 set -euo pipefail
 
@@ -29,10 +29,11 @@ fi
 EXTRA_ARGS=("$@")
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PYTHON="${PYTHON:-}"
 if [ -z "$PYTHON" ]; then
-  if [ -x "$SCRIPT_DIR/.venv/bin/python" ]; then
-    PYTHON="$SCRIPT_DIR/.venv/bin/python"
+  if [ -x "$REPO_ROOT/.venv/bin/python" ]; then
+    PYTHON="$REPO_ROOT/.venv/bin/python"
   else
     PYTHON="python3"
   fi

@@ -14,7 +14,7 @@ this script does not resample, only checks and masks).
 
 Usage
 -----
-    python preprocessing/apply_brain_mask.py \\
+    python brain_tumor/preprocessing/apply_brain_mask.py \\
         --labels-dir registered_labels \\
         --masks-dir brats_preprocessed \\
         --output-dir brats_preprocessed_labels \\

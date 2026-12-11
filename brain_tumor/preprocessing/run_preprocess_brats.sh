@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Single-entry-point BraTS-like preprocessing: one input folder, one output
-# folder. Run preprocessing/setup_hdbet_venv.sh once first (needed for SKULL_STRIP).
-# See preprocessing/preprocess_brats.py's docstring for the full step order/rationale.
+# folder. Run brain_tumor/preprocessing/setup_hdbet_venv.sh once first (needed for SKULL_STRIP).
+# See brain_tumor/preprocessing/preprocess_brats.py's docstring for the full step order/rationale.
 #
 # Activate the main venv (ants/nibabel/etc.) before running this, e.g.:
-#   source .venv/bin/activate && ./preprocessing/run_preprocess_brats.sh [INPUT_DIR] [OUTPUT_DIR] [LABELS_DIR]
+#   source .venv/bin/activate && ./brain_tumor/preprocessing/run_preprocess_brats.sh [INPUT_DIR] [OUTPUT_DIR] [LABELS_DIR]
 # The HD-BET venv is separate and doesn't need activating -- its location is
-# read from preprocessing/hdbet_venv_path.sh (shared with setup_hdbet_venv.sh, so
+# read from brain_tumor/preprocessing/hdbet_venv_path.sh (shared with setup_hdbet_venv.sh, so
 # both always agree on where it lives).
 
 INPUT_DIR="${1:-data/images}"                  # flair/t1/t1ce/t2 per timepoint, e.g. flair_2016_11.nii.gz
@@ -20,7 +20,7 @@ LABELS_NAMING_SCHEME="braintracking"           # identical, or braintracking (sc
 # ---- Steps (each independently toggleable) -----------------------------
 # Every timepoint's 4 modalities are intra-subject co-registered to one
 # reference modality (BraTS priority T1 > T2 > T1c > FLAIR) before any of
-# the steps below, and share ONE skull-strip mask -- see preprocessing/preprocess_brats.py's
+# the steps below, and share ONE skull-strip mask -- see brain_tumor/preprocessing/preprocess_brats.py's
 # docstring for the full step order/rationale.
 N4_CORRECT=true                                # step 1
 REGISTER=true                                  # step 2 -- also yields isotropic spacing as a side effect
@@ -34,7 +34,7 @@ RESAMPLE=true                                  # step 3 -- only takes effect if 
 SKULL_STRIP=true                               # step 4 (HD-BET, reference modality only, mask shared across the timepoint)
 NORMALIZE=false                                # step 5 -- z-score within the shared brain mask; OFF because nnU-Net
                                                 # normalizes raw intensities itself at train/inference time -- see
-                                                # preprocessing/preprocess_brats.py's PreprocessSettings.do_normalize comment
+                                                # brain_tumor/preprocessing/preprocess_brats.py's PreprocessSettings.do_normalize comment
 
 HDBET_DEVICE=""                                # empty -> auto-detect (cuda if available, else cpu); or "cpu"/"cuda"/"mps"
 HDBET_DISABLE_TTA=false                        # true trades a little quality for speed -- consider it if still on cpu
@@ -47,7 +47,7 @@ OVERWRITE=false
 LOG_LEVEL="INFO"                               # DEBUG, INFO, WARNING, ERROR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 source "$SCRIPT_DIR/hdbet_venv_path.sh"
 

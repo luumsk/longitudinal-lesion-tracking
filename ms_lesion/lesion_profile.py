@@ -2,7 +2,7 @@
 
 For every selected patient this script
 1. splits each timepoint mask into connected components and matches the same lesion
-   across timepoints (lesion_component_tracking.py),
+   across timepoints (lesion_tracking.py),
 2. measures every lesion on the MRI (FLAIR by default):
    - volume_mm3: lesion volume,
    - contrast:   |median(lesion) - median(ring)| / MAD(ring) on the z-scored image,
@@ -23,8 +23,8 @@ lesion in <patient>/connected_components/<T>_cc.nii.gz, and global_lesion_id is 
 lesion across timepoints (e.g. P13_L0001).
 
 Usage:
-    python lesion_profile.py --data-root DATA_ROOT --output-dir OUTPUT_DIR            # all patients
-    python lesion_profile.py --data-root DATA_ROOT --output-dir OUTPUT_DIR --patient P13
+    python ms_lesion/lesion_profile.py --data-root DATA_ROOT --output-dir OUTPUT_DIR            # all patients
+    python ms_lesion/lesion_profile.py --data-root DATA_ROOT --output-dir OUTPUT_DIR --patient P13
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ from scipy import ndimage
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-from lesion_component_tracking import (
+from lesion_tracking import (
     MatchConfig,
     TimepointMask,
     discover_dataset,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Configure below, then run: ./preprocessing/run_register_to_sri24.sh (paths are relative to the repo root)
+# Configure below, then run: ./brain_tumor/preprocessing/run_register_to_sri24.sh (paths are relative to the repo root)
 
 INPUT_DIR="${1:-data/images}"
 OUTPUT_DIR="${2:-output/registered}"
@@ -24,7 +24,7 @@ OVERWRITE=false
 LOG_LEVEL="INFO"                               # DEBUG, INFO, WARNING, ERROR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"  # so INPUT_DIR/OUTPUT_DIR above resolve consistently, no matter where you ran this from
 
 ARGS=(

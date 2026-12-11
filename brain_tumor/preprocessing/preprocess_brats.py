@@ -44,7 +44,7 @@ Output is written directly in nnU-Net's raw-dataset convention:
 
 Usage
 -----
-    python preprocessing/preprocess_brats.py \\
+    python brain_tumor/preprocessing/preprocess_brats.py \\
         --input-dir data/images --output-dir output/brats_preprocessed \\
         --labels-dir data/labels --labels-naming-scheme braintracking
 """
@@ -713,7 +713,7 @@ def run(
     if settings.do_skull_strip and any(c["status"] == "prepared" for c in cases):
         hdbet_bin = hdbet_venv_dir / "bin" / "hd-bet"
         if not hdbet_bin.is_file():
-            raise FileNotFoundError(f"hd-bet not found at {hdbet_bin} -- run preprocessing/setup_hdbet_venv.sh first")
+            raise FileNotFoundError(f"hd-bet not found at {hdbet_bin} -- run brain_tumor/preprocessing/setup_hdbet_venv.sh first")
         device = resolve_hdbet_device(settings.hdbet_device, hdbet_venv_dir)
         logger.info("Stage 2 (skull-strip, batch, device=%s)", device)
         run_hdbet(stage1_reference_dir, stage2_images_dir, hdbet_bin, device, settings.hdbet_disable_tta)
@@ -988,7 +988,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     parser.add_argument("--resample", dest="do_resample", action=argparse.BooleanOptionalAction, default=True, help="Standalone isotropic resample of the reference modality -- only takes effect when --no-register is set")
 
-    parser.add_argument("--skull-strip", dest="do_skull_strip", action=argparse.BooleanOptionalAction, default=True, help="Step 4: skull-strip the reference modality via HD-BET and reuse that ONE mask for all modalities of the timepoint (needs preprocessing/setup_hdbet_venv.sh run once first)")
+    parser.add_argument("--skull-strip", dest="do_skull_strip", action=argparse.BooleanOptionalAction, default=True, help="Step 4: skull-strip the reference modality via HD-BET and reuse that ONE mask for all modalities of the timepoint (needs brain_tumor/preprocessing/setup_hdbet_venv.sh run once first)")
     parser.add_argument("--hdbet-venv-dir", type=Path, default=None, help="Where HD-BET's isolated venv lives (default: '<repo>/hdbet_venv')")
     parser.add_argument("--hdbet-device", default="", help="cpu, cuda, or mps -- empty auto-detects (cuda if available, else cpu)")
     parser.add_argument("--hdbet-disable-tta", action="store_true", help="Disable HD-BET test-time augmentation (faster, slightly lower quality -- consider it on cpu)")

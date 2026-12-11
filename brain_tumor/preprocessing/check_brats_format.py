@@ -43,7 +43,7 @@ report) next to --output-prefix.
 
 Usage
 -----
-    python preprocessing/check_brats_format.py --input-dir /path/to/new_scans
+    python brain_tumor/preprocessing/check_brats_format.py --input-dir /path/to/new_scans
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ SRI24_CHANNEL_FILES = {
     "erly": "erly.nii.gz",
     "late": "late.nii.gz",
 }
-DEFAULT_TEMPLATE_CACHE_DIR = Path(__file__).resolve().parent.parent / "templates" / "sri24"
+DEFAULT_TEMPLATE_CACHE_DIR = Path(__file__).resolve().parents[2] / "templates" / "sri24"
 
 
 def resolve_reference_orientation(template_channel: str, template_cache_dir: Path) -> str:
@@ -322,7 +322,7 @@ def format_report_text(
     if n_matching < len(loadable):
         lines.append(
             f"{len(loadable) - n_matching}/{len(loadable)} file(s) need registration to SRI24 and/or "
-            "skull-stripping before they match the reference format -- see preprocessing/register_to_sri24.py."
+            "skull-stripping before they match the reference format -- see brain_tumor/preprocessing/register_to_sri24.py."
         )
     if n_matching == len(loadable) and not missing and not n_unloadable:
         lines.append("Folder already matches the BraTS/SRI24 reference format.")
