@@ -8,8 +8,8 @@ Input: one binary tumor mask per scan date. Output: a table of tumor volumes ove
 You need Python 3.9 or newer.
 
 ```bash
-git clone -b tumor-tracking --single-branch git@github.com:luumsk/BrainMetaSeg.git tumor-tracking
-cd tumor-tracking
+git clone https://github.com/luumsk/brain-tumor-tracking.git
+cd brain-tumor-tracking
 
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -117,3 +117,7 @@ python plot_tumor_volume.py --input-csv results/patient01/tumor_volumes.csv --ou
 | `tumor_tracking.py` | Tracking and volumes |
 | `plot_tumor_volume.py` | Volume-over-time plots |
 | `requirements.txt` | Python packages |
+
+## License
+
+MIT, see [LICENSE](LICENSE).
