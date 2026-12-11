@@ -3,6 +3,11 @@
 Follows each tumor of a patient across follow-up MRI scans and measures its volume at every visit.
 Input: one binary tumor mask per scan date. Output: a table of tumor volumes over time and one plot per tumor.
 
+![Tumor volume over 26 follow-up scans](assets/tumor_volume_example.png)
+
+*Example output: one brain metastasis followed over 26 scans (2016–2026). Red dots mark scans
+at least 40 % above the lowest volume so far (nadir), here in 2020-11 and 2024-11.*
+
 ## 1. Install
 
 You need Python 3.9 or newer.
