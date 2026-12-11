@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P28_L0008
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  58.0            new
+T2                  39.0      -33%  shrinking
+
+Seen at 2 of 2 timepoints.
+First seen T1 (58.0 mm3), last seen T2 (39.0 mm3).

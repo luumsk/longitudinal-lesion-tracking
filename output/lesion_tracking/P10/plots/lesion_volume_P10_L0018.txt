@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P10_L0018
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  67.0            new
+T2                  18.0      -73%  shrinking
+
+Seen at 2 of 2 timepoints.
+First seen T1 (67.0 mm3), last seen T2 (18.0 mm3).

@@ -1,0 +1,11 @@
+LESION VOLUME SUMMARY -- P20_L0011
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                     -            absent
+T2                  26.0            new
+T3                 156.0     +500%  growing
+
+Seen at 2 of 3 timepoints.
+First seen T2 (26.0 mm3), last seen T3 (156.0 mm3).

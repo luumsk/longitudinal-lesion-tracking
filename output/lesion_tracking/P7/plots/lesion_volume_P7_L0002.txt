@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P7_L0002
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1               25321.0            new
+T2                   6.0     -100%  shrinking
+
+Seen at 2 of 2 timepoints.
+First seen T1 (25321.0 mm3), last seen T2 (6.0 mm3).

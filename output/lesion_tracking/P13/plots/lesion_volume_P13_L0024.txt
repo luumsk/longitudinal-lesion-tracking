@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P13_L0024
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 694.0            new
+T2                1014.0      +46%  growing
+
+Seen at 2 of 2 timepoints.
+First seen T1 (694.0 mm3), last seen T2 (1014.0 mm3).

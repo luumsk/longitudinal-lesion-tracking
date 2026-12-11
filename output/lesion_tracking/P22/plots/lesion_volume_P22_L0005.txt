@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P22_L0005
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 124.0            new
+T2                  80.0      -35%  shrinking
+
+Seen at 2 of 2 timepoints.
+First seen T1 (124.0 mm3), last seen T2 (80.0 mm3).

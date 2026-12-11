@@ -1,0 +1,23 @@
+patient_id,global_lesion_id,first_timepoint,last_timepoint,n_timepoints_seen,first_volume_mm3,last_volume_mm3,change_mm3,change_pct,max_volume_mm3,overall_trend
+P28,P28_L0008,T1,T2,2,58.00,39.00,-19.00,-32.76,58.00,shrinking
+P28,P28_L0003,T1,T2,2,106.00,74.00,-32.00,-30.19,106.00,shrinking
+P28,P28_L0005,T1,T2,2,168.00,82.00,-86.00,-51.19,168.00,shrinking
+P28,P28_L0004,T1,T2,2,88.00,99.00,11.00,12.50,99.00,stable
+P28,P28_L0006,T1,T2,2,84.00,90.00,6.00,7.14,90.00,stable
+P28,P28_L0002,T1,T2,2,113.00,109.00,-4.00,-3.54,113.00,stable
+P28,P28_L0007,T1,T1,1,128.00,128.00,0.00,0.00,128.00,single timepoint
+P28,P28_L0001,T1,T1,1,77.00,77.00,0.00,0.00,77.00,single timepoint
+P28,P28_L0010,T2,T2,1,76.00,76.00,0.00,0.00,76.00,single timepoint
+P28,P28_L0011,T2,T2,1,72.00,72.00,0.00,0.00,72.00,single timepoint
+P28,P28_L0012,T2,T2,1,53.00,53.00,0.00,0.00,53.00,single timepoint
+P28,P28_L0017,T2,T2,1,47.00,47.00,0.00,0.00,47.00,single timepoint
+P28,P28_L0021,T2,T2,1,47.00,47.00,0.00,0.00,47.00,single timepoint
+P28,P28_L0013,T2,T2,1,44.00,44.00,0.00,0.00,44.00,single timepoint
+P28,P28_L0009,T2,T2,1,42.00,42.00,0.00,0.00,42.00,single timepoint
+P28,P28_L0014,T2,T2,1,37.00,37.00,0.00,0.00,37.00,single timepoint
+P28,P28_L0015,T2,T2,1,28.00,28.00,0.00,0.00,28.00,single timepoint
+P28,P28_L0019,T2,T2,1,26.00,26.00,0.00,0.00,26.00,single timepoint
+P28,P28_L0018,T2,T2,1,23.00,23.00,0.00,0.00,23.00,single timepoint
+P28,P28_L0016,T2,T2,1,17.00,17.00,0.00,0.00,17.00,single timepoint
+P28,P28_L0022,T2,T2,1,11.00,11.00,0.00,0.00,11.00,single timepoint
+P28,P28_L0020,T2,T2,1,7.00,7.00,0.00,0.00,7.00,single timepoint

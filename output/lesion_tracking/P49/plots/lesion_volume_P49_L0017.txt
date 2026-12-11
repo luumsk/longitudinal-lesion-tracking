@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P49_L0017
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                5335.0            new
+T2                 334.0      -94%  shrinking
+
+Seen at 2 of 2 timepoints.
+First seen T1 (5335.0 mm3), last seen T2 (334.0 mm3).

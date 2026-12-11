@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P31_L0014
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 873.0            new
+T2                2410.0     +176%  growing
+
+Seen at 2 of 2 timepoints.
+First seen T1 (873.0 mm3), last seen T2 (2410.0 mm3).

@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P7_L0018
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  67.0            new
+T2                  58.0      -13%  stable
+
+Seen at 2 of 2 timepoints.
+First seen T1 (67.0 mm3), last seen T2 (58.0 mm3).

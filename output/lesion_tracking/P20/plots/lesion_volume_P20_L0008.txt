@@ -1,0 +1,11 @@
+LESION VOLUME SUMMARY -- P20_L0008
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  45.0            new
+T2                  96.0     +113%  growing
+T3                  95.0       -1%  stable
+
+Seen at 3 of 3 timepoints.
+First seen T1 (45.0 mm3), last seen T3 (95.0 mm3).

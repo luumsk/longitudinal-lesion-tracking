@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P11_L0014
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  44.0            new
+T2                  55.0      +25%  stable
+
+Seen at 2 of 2 timepoints.
+First seen T1 (44.0 mm3), last seen T2 (55.0 mm3).

@@ -158,7 +158,16 @@ and for each patient in `OUTPUT_DIR/<patient>/`:
 | `global_lesion_id` | Same lesion across timepoints, as in `lesion_tracks_long.csv` |
 
 The profile of all 53 MSLesSeg training patients (2,688 lesions) is in
-[`results/MSLesSeg_lesion_profile.csv`](../results/MSLesSeg_lesion_profile.csv).
+[`output/lesion_profile/lesion_profile.csv`](../output/lesion_profile/lesion_profile.csv).
+
+## Results on MSLesSeg
+
+Both scripts have been run on the MSLesSeg training set. The tables and figures are committed (the NIfTI maps are not):
+
+- [`output/lesion_tracking/`](../output/lesion_tracking/): tracks, matches and plots of the 25 patients with two or more
+  timepoints (the 28 with one timepoint are skipped). [`all_lesion_changes.csv`](../output/lesion_tracking/all_lesion_changes.csv)
+  lists the overall trend of all 1,030 lesions: 151 growing, 126 shrinking, 128 stable, 54 disappeared, 571 seen once.
+- [`output/lesion_profile/`](../output/lesion_profile/): the lesion profile of all 53 patients.
 
 `lesion_profile.py` uses 6-connectivity by default, so `lesion_id`, volume, contrast and sharpness are the same
 as in the SmallLesionMRI lesion profile. The clusters depend on which lesions are in the run, so run all patients together

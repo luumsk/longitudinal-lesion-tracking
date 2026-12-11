@@ -1,0 +1,7 @@
+patient_id,global_lesion_id,T1_component_id,T1_volume_mm3
+P30,P30_L0001,1,83.0
+P30,P30_L0002,2,422.0
+P30,P30_L0003,3,134.0
+P30,P30_L0004,4,14.0
+P30,P30_L0005,5,1351.0
+P30,P30_L0006,6,109.0

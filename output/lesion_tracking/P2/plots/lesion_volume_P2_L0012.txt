@@ -1,0 +1,12 @@
+LESION VOLUME SUMMARY -- P2_L0012
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 428.0            new
+T2                 748.0      +75%  growing
+T3                 539.0      -28%  shrinking
+T4                 647.0      +20%  stable
+
+Seen at 4 of 4 timepoints.
+First seen T1 (428.0 mm3), last seen T4 (647.0 mm3).

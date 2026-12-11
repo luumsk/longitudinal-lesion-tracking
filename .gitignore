@@ -7,12 +7,15 @@ __pycache__/
 *.nii.gz
 *.csv
 *.png
-output/
 data/
 !assets/*.png
-# published results (derived per-lesion measures, no images or masks)
-!results/
-!results/*.csv
+# outputs: only the MS lesion results of the public MSLesSeg dataset are committed,
+# as tables and figures (no NIfTI). Brain tumor outputs come from private scans and stay local.
+output/*
+!output/lesion_tracking/
+!output/lesion_profile/
+!output/lesion_*/**/*.csv
+!output/lesion_*/**/*.png
 
 # preprocessing: HD-BET venv and the downloaded SRI24 atlas
 .hdbet_venv/

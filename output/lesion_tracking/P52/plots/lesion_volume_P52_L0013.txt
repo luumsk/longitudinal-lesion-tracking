@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P52_L0013
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 117.0            new
+T2                  70.0      -40%  shrinking
+
+Seen at 2 of 2 timepoints.
+First seen T1 (117.0 mm3), last seen T2 (70.0 mm3).

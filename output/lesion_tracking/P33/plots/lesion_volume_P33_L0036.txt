@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P33_L0036
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  10.0            new
+T2                   8.0      -20%  stable
+
+Seen at 2 of 2 timepoints.
+First seen T1 (10.0 mm3), last seen T2 (8.0 mm3).

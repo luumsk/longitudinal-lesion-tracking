@@ -1,0 +1,12 @@
+LESION VOLUME SUMMARY -- P19_L0057
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  48.0            new
+T2                  48.0       +0%  stable
+T3                     -            disappeared
+T4                     -            absent
+
+Seen at 2 of 4 timepoints.
+First seen T1 (48.0 mm3), last seen T2 (48.0 mm3).

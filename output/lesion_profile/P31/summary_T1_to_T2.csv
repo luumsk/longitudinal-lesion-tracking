@@ -1,0 +1,2 @@
+patient_id,timepoint_a,timepoint_b,num_matches,num_disappeared,num_new,disappeared_component_ids,new_component_ids
+P31,T1,T2,23,6,8,"[11, 15, 17, 20, 23, 25]","[6, 12, 19, 21, 25, 28, 29, 30]"

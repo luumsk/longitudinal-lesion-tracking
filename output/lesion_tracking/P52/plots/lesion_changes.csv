@@ -1,0 +1,30 @@
+patient_id,global_lesion_id,first_timepoint,last_timepoint,n_timepoints_seen,first_volume_mm3,last_volume_mm3,change_mm3,change_pct,max_volume_mm3,overall_trend
+P52,P52_L0009,T1,T2,2,353.00,726.00,373.00,105.67,726.00,growing
+P52,P52_L0022,T1,T2,2,71.00,132.00,61.00,85.92,132.00,growing
+P52,P52_L0015,T1,T2,2,54.00,96.00,42.00,77.78,96.00,growing
+P52,P52_L0023,T1,T2,2,37.00,70.00,33.00,89.19,70.00,growing
+P52,P52_L0013,T1,T2,2,117.00,70.00,-47.00,-40.17,117.00,shrinking
+P52,P52_L0016,T1,T2,2,312.00,194.00,-118.00,-37.82,312.00,shrinking
+P52,P52_L0018,T1,T2,2,410.00,468.00,58.00,14.15,468.00,stable
+P52,P52_L0026,T1,T2,2,97.00,98.00,1.00,1.03,98.00,stable
+P52,P52_L0010,T1,T2,2,255.00,254.00,-1.00,-0.39,255.00,stable
+P52,P52_L0012,T1,T2,2,299.00,288.00,-11.00,-3.68,299.00,stable
+P52,P52_L0014,T1,T2,2,177.00,162.00,-15.00,-8.47,177.00,stable
+P52,P52_L0003,T1,T1,1,360.00,360.00,0.00,0.00,360.00,single timepoint
+P52,P52_L0028,T2,T2,1,175.00,175.00,0.00,0.00,175.00,single timepoint
+P52,P52_L0006,T1,T1,1,149.00,149.00,0.00,0.00,149.00,single timepoint
+P52,P52_L0020,T1,T1,1,100.00,100.00,0.00,0.00,100.00,single timepoint
+P52,P52_L0029,T2,T2,1,92.00,92.00,0.00,0.00,92.00,single timepoint
+P52,P52_L0004,T1,T1,1,87.00,87.00,0.00,0.00,87.00,single timepoint
+P52,P52_L0024,T1,T1,1,86.00,86.00,0.00,0.00,86.00,single timepoint
+P52,P52_L0011,T1,T1,1,70.00,70.00,0.00,0.00,70.00,single timepoint
+P52,P52_L0001,T1,T1,1,46.00,46.00,0.00,0.00,46.00,single timepoint
+P52,P52_L0017,T1,T1,1,44.00,44.00,0.00,0.00,44.00,single timepoint
+P52,P52_L0019,T1,T1,1,38.00,38.00,0.00,0.00,38.00,single timepoint
+P52,P52_L0005,T1,T1,1,37.00,37.00,0.00,0.00,37.00,single timepoint
+P52,P52_L0007,T1,T1,1,32.00,32.00,0.00,0.00,32.00,single timepoint
+P52,P52_L0002,T1,T1,1,31.00,31.00,0.00,0.00,31.00,single timepoint
+P52,P52_L0008,T1,T1,1,25.00,25.00,0.00,0.00,25.00,single timepoint
+P52,P52_L0025,T1,T1,1,18.00,18.00,0.00,0.00,18.00,single timepoint
+P52,P52_L0027,T2,T2,1,18.00,18.00,0.00,0.00,18.00,single timepoint
+P52,P52_L0021,T1,T1,1,1.00,1.00,0.00,0.00,1.00,single timepoint

@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P51_L0041
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  55.0            new
+T2                  58.0       +5%  stable
+
+Seen at 2 of 2 timepoints.
+First seen T1 (55.0 mm3), last seen T2 (58.0 mm3).

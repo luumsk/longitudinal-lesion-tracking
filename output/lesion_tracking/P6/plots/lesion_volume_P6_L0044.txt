@@ -1,0 +1,11 @@
+LESION VOLUME SUMMARY -- P6_L0044
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                     -            absent
+T2                  46.0            new
+T3                  29.0      -37%  shrinking
+
+Seen at 2 of 3 timepoints.
+First seen T2 (46.0 mm3), last seen T3 (29.0 mm3).

@@ -1,0 +1,11 @@
+LESION VOLUME SUMMARY -- P6_L0016
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 127.0            new
+T2                 490.0     +286%  growing
+T3                 215.0      -56%  shrinking
+
+Seen at 3 of 3 timepoints.
+First seen T1 (127.0 mm3), last seen T3 (215.0 mm3).

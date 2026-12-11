@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P49_L0025
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  56.0            new
+T2                 188.0     +236%  growing
+
+Seen at 2 of 2 timepoints.
+First seen T1 (56.0 mm3), last seen T2 (188.0 mm3).

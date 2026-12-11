@@ -1,0 +1,12 @@
+LESION VOLUME SUMMARY -- P14_L0015
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  68.0            new
+T2                  50.0      -26%  shrinking
+T3                  32.0      -36%  shrinking
+T4                  32.0       +0%  stable
+
+Seen at 4 of 4 timepoints.
+First seen T1 (68.0 mm3), last seen T4 (32.0 mm3).

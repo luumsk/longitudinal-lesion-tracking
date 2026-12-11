@@ -1,0 +1,12 @@
+LESION VOLUME SUMMARY -- P14_L0010
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1               10884.0            new
+T2               14918.0      +37%  growing
+T3               11253.0      -25%  stable
+T4               10765.0       -4%  stable
+
+Seen at 4 of 4 timepoints.
+First seen T1 (10884.0 mm3), last seen T4 (10765.0 mm3).

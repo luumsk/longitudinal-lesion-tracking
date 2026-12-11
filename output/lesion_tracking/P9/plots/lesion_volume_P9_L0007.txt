@@ -1,0 +1,11 @@
+LESION VOLUME SUMMARY -- P9_L0007
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 113.0            new
+T2                  82.0      -27%  shrinking
+T3                  87.0       +6%  stable
+
+Seen at 3 of 3 timepoints.
+First seen T1 (113.0 mm3), last seen T3 (87.0 mm3).

@@ -1,0 +1,31 @@
+patient_id,global_lesion_id,first_timepoint,last_timepoint,n_timepoints_seen,first_volume_mm3,last_volume_mm3,change_mm3,change_pct,max_volume_mm3,overall_trend
+P20,P20_L0006,T1,T3,3,139.00,319.00,180.00,129.50,319.00,growing
+P20,P20_L0003,T1,T3,3,162.00,321.00,159.00,98.15,498.00,growing
+P20,P20_L0011,T2,T3,2,26.00,156.00,130.00,500.00,156.00,growing
+P20,P20_L0008,T1,T3,3,45.00,95.00,50.00,111.11,96.00,growing
+P20,P20_L0004,T1,T3,3,42.00,76.00,34.00,80.95,84.00,growing
+P20,P20_L0010,T2,T3,2,29.00,42.00,13.00,44.83,42.00,growing
+P20,P20_L0001,T1,T3,3,98.00,71.00,-27.00,-27.55,98.00,shrinking
+P20,P20_L0028,T2,T3,2,112.00,41.00,-71.00,-63.39,112.00,shrinking
+P20,P20_L0002,T1,T3,3,141.00,43.00,-98.00,-69.50,141.00,shrinking
+P20,P20_L0025,T2,T3,2,334.00,191.00,-143.00,-42.81,334.00,shrinking
+P20,P20_L0009,T2,T3,2,116.00,115.00,-1.00,-0.86,116.00,stable
+P20,P20_L0013,T2,T2,1,1990.00,1990.00,0.00,0.00,1990.00,single timepoint
+P20,P20_L0014,T2,T2,1,566.00,566.00,0.00,0.00,566.00,single timepoint
+P20,P20_L0012,T2,T2,1,323.00,323.00,0.00,0.00,323.00,single timepoint
+P20,P20_L0020,T2,T2,1,301.00,301.00,0.00,0.00,301.00,single timepoint
+P20,P20_L0021,T2,T2,1,249.00,249.00,0.00,0.00,249.00,single timepoint
+P20,P20_L0015,T2,T2,1,126.00,126.00,0.00,0.00,126.00,single timepoint
+P20,P20_L0026,T2,T2,1,81.00,81.00,0.00,0.00,81.00,single timepoint
+P20,P20_L0019,T2,T2,1,80.00,80.00,0.00,0.00,80.00,single timepoint
+P20,P20_L0018,T2,T2,1,76.00,76.00,0.00,0.00,76.00,single timepoint
+P20,P20_L0017,T2,T2,1,75.00,75.00,0.00,0.00,75.00,single timepoint
+P20,P20_L0024,T2,T2,1,63.00,63.00,0.00,0.00,63.00,single timepoint
+P20,P20_L0007,T1,T1,1,59.00,59.00,0.00,0.00,59.00,single timepoint
+P20,P20_L0005,T1,T1,1,58.00,58.00,0.00,0.00,58.00,single timepoint
+P20,P20_L0029,T3,T3,1,54.00,54.00,0.00,0.00,54.00,single timepoint
+P20,P20_L0016,T2,T2,1,53.00,53.00,0.00,0.00,53.00,single timepoint
+P20,P20_L0023,T2,T2,1,39.00,39.00,0.00,0.00,39.00,single timepoint
+P20,P20_L0027,T2,T2,1,39.00,39.00,0.00,0.00,39.00,single timepoint
+P20,P20_L0030,T3,T3,1,13.00,13.00,0.00,0.00,13.00,single timepoint
+P20,P20_L0022,T2,T2,1,2.00,2.00,0.00,0.00,2.00,single timepoint

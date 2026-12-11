@@ -1,0 +1,12 @@
+LESION VOLUME SUMMARY -- P3_L0036
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  18.0            new
+T2                  70.0     +289%  growing
+T3                     -            disappeared
+T4                     -            absent
+
+Seen at 2 of 4 timepoints.
+First seen T1 (18.0 mm3), last seen T2 (70.0 mm3).

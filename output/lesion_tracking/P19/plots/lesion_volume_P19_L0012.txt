@@ -1,0 +1,12 @@
+LESION VOLUME SUMMARY -- P19_L0012
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 179.0            new
+T2                  44.0      -75%  shrinking
+T3                 152.0     +245%  growing
+T4                     -            disappeared
+
+Seen at 3 of 4 timepoints.
+First seen T1 (179.0 mm3), last seen T3 (152.0 mm3).

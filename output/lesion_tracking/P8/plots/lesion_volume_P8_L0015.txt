@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P8_L0015
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                  73.0            new
+T2                  88.0      +21%  stable
+
+Seen at 2 of 2 timepoints.
+First seen T1 (73.0 mm3), last seen T2 (88.0 mm3).

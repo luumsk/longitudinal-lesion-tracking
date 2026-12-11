@@ -1,0 +1,10 @@
+LESION VOLUME SUMMARY -- P52_L0014
+==================================================
+
+Timepoint   Volume (mm3)    Change  Event
+--------------------------------------------------
+T1                 177.0            new
+T2                 162.0       -8%  stable
+
+Seen at 2 of 2 timepoints.
+First seen T1 (177.0 mm3), last seen T2 (162.0 mm3).

@@ -1,0 +1,16 @@
+patient_id,global_lesion_id,first_timepoint,last_timepoint,n_timepoints_seen,first_volume_mm3,last_volume_mm3,change_mm3,change_pct,max_volume_mm3,overall_trend
+P11,P11_L0011,T1,T2,2,890.00,1234.00,344.00,38.65,1234.00,growing
+P11,P11_L0004,T1,T2,2,43.00,64.00,21.00,48.84,64.00,growing
+P11,P11_L0008,T1,T2,2,85.00,59.00,-26.00,-30.59,85.00,shrinking
+P11,P11_L0003,T1,T2,2,106.00,56.00,-50.00,-47.17,106.00,shrinking
+P11,P11_L0002,T1,T2,2,1005.00,1041.00,36.00,3.58,1041.00,stable
+P11,P11_L0014,T1,T2,2,44.00,55.00,11.00,25.00,55.00,stable
+P11,P11_L0001,T1,T2,2,93.00,90.00,-3.00,-3.23,93.00,stable
+P11,P11_L0010,T1,T2,2,121.00,96.00,-25.00,-20.66,121.00,stable
+P11,P11_L0012,T1,T2,2,578.00,457.00,-121.00,-20.93,578.00,stable
+P11,P11_L0005,T1,T1,1,606.00,606.00,0.00,0.00,606.00,single timepoint
+P11,P11_L0006,T1,T1,1,454.00,454.00,0.00,0.00,454.00,single timepoint
+P11,P11_L0007,T1,T1,1,261.00,261.00,0.00,0.00,261.00,single timepoint
+P11,P11_L0015,T2,T2,1,63.00,63.00,0.00,0.00,63.00,single timepoint
+P11,P11_L0009,T1,T1,1,54.00,54.00,0.00,0.00,54.00,single timepoint
+P11,P11_L0013,T1,T1,1,1.00,1.00,0.00,0.00,1.00,single timepoint
