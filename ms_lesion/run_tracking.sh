@@ -29,7 +29,8 @@ PYTHON=python3
     "$@"
 
 case "$PLOTS" in
-    all)      "$PYTHON" "$HERE/plot_lesion_volume.py" --tracking-dir "$OUTPUT_DIR" --data-root "$DATA_ROOT" ;;
+    all)      "$PYTHON" "$HERE/plot_lesion_tracks.py" --tracking-dir "$OUTPUT_DIR" --data-root "$DATA_ROOT"
+              "$PYTHON" "$HERE/plot_lesion_volume.py" --tracking-dir "$OUTPUT_DIR" --data-root "$DATA_ROOT" ;;
     overview) "$PYTHON" "$HERE/plot_lesion_volume.py" --tracking-dir "$OUTPUT_DIR" --overview-only ;;
     none)     ;;
     *)        echo "PLOTS must be all, overview or none, not '$PLOTS'" >&2; exit 1 ;;
