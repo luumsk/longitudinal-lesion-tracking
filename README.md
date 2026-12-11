@@ -20,8 +20,8 @@ with the Hungarian algorithm.
 You need Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/luumsk/brain-tumor-tracking.git
-cd brain-tumor-tracking
+git clone https://github.com/luumsk/longitudinal-lesion-tracking.git
+cd longitudinal-lesion-tracking
 
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
