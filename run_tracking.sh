@@ -10,8 +10,8 @@
 # Results go to OUTPUT_DIR/<patient_id>/.
 #
 # Example:
-#   ./run_tracking.sh /data/masks /data/results
-#   ./run_tracking.sh /data/masks /data/results -- --min-volume-mm3 50 --drop-single-timepoint-tracks
+#   ./run_tracking.sh data/labels output
+#   ./run_tracking.sh data/labels output -- --min-volume-mm3 50 --drop-single-timepoint-tracks
 
 set -euo pipefail
 

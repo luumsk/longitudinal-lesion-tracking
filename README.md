@@ -20,18 +20,26 @@ pip install -r requirements.txt
 
 ## 2. Prepare the input
 
-Each patient has one folder with one mask per scan (`.nii.gz`, tumor = non-zero, background = 0).
-The scan date must be in the file name as `YYYY-MM` or `YYYY_MM` right before `.nii.gz`:
+Put the MRI scans in `data/images/` and the tumor masks in `data/labels/`, one file per scan.
+Masks are `.nii.gz`, tumor = non-zero, background = 0.
+The scan date must be in the mask file name as `YYYY-MM` or `YYYY_MM` right before `.nii.gz`:
 
 ```
-masks/                       <- INPUT_DIR (a folder of patients) ...
-├── patient01/               <- ... or one patient folder on its own
-│   ├── tumor_2021-04.nii.gz
-│   ├── tumor_2021-09.nii.gz
-│   └── tumor_2022-03.nii.gz
-└── patient02/
-    └── ...
+data/
+├── images/                  <- MRI scans (kept next to the masks, not read by the tracker)
+│   ├── flair_2021_04.nii.gz
+│   └── ...
+└── labels/                  <- INPUT_DIR: tumor masks of one patient
+    ├── tumor_2021-04.nii.gz
+    ├── tumor_2021-09.nii.gz
+    └── tumor_2022-03.nii.gz
 ```
+
+The tracker only reads `labels/`. The name of that folder becomes the patient ID in the output.
+For several patients, give each one a `labels` folder under its own name
+(`data/labels/patient01/`, `data/labels/patient02/`, ...) and pass `data/labels` as INPUT_DIR.
+
+`data/` and `output/` are in `.gitignore`, so patient data and results are never committed.
 
 **Register the scans of a patient to one grid** (same image size and orientation) before tracking.
 If they are not registered, tumors are matched by size rank instead of by position, and the log shows a
@@ -46,13 +54,13 @@ If they are not registered, tumors are matched by size rank instead of by positi
 Example:
 
 ```bash
-./run_tracking.sh /data/masks /data/results
+./run_tracking.sh data/labels output
 ```
 
 Options for the tracker go after `--`:
 
 ```bash
-./run_tracking.sh /data/masks /data/results -- --min-volume-mm3 50 --drop-single-timepoint-tracks
+./run_tracking.sh data/labels output -- --min-volume-mm3 50 --drop-single-timepoint-tracks
 ```
 
 | Option | Default | Meaning |
@@ -105,8 +113,8 @@ Scans above that line are flagged. Change it with `python plot_tumor_volume.py .
 ## Run the steps by hand
 
 ```bash
-python tumor_tracking.py --seg-dir masks/patient01 --output-csv results/patient01/tumor_volumes.csv --save-cc-maps
-python plot_tumor_volume.py --input-csv results/patient01/tumor_volumes.csv --output results/patient01/plots/tumor_volume.png
+python tumor_tracking.py --seg-dir data/labels --output-csv output/labels/tumor_volumes.csv --save-cc-maps
+python plot_tumor_volume.py --input-csv output/labels/tumor_volumes.csv --output output/labels/plots/tumor_volume.png
 ```
 
 ## Files
