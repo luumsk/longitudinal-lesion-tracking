@@ -334,6 +334,30 @@ def compute_min_surface_distance(
     return float(distances.min())
 
 
+def _voxel_counts_and_surfaces(
+    component_map: np.ndarray,
+    spacing_array: np.ndarray,
+) -> tuple[dict[int, int], dict[int, np.ndarray]]:
+    """Voxel count and surface-point coordinates (mm) of every component.
+
+    The surface is taken in a box one voxel larger than the component, which
+    gives the same voxels as get_surface_mask on the full volume.
+    """
+    counts, surfaces = {}, {}
+    for component_id, box in enumerate(ndimage.find_objects(component_map), start=1):
+        if box is None:
+            continue
+        box = tuple(
+            slice(max(sl.start - 1, 0), min(sl.stop + 1, n))
+            for sl, n in zip(box, component_map.shape)
+        )
+        mask = component_map[box] == component_id
+        offset = np.array([sl.start for sl in box])
+        counts[component_id] = int(mask.sum())
+        surfaces[component_id] = (np.argwhere(get_surface_mask(mask)) + offset) * spacing_array
+    return counts, surfaces
+
+
 def build_pairwise_lesion_table(
     component_map_a: np.ndarray,
     component_map_b: np.ndarray,
@@ -347,20 +371,35 @@ def build_pairwise_lesion_table(
     if props_a.empty or props_b.empty:
         return pd.DataFrame(rows)
 
+    # Per-lesion voxel counts and surface points, computed once per lesion, and
+    # the overlap of every lesion pair in one pass. Same values as calling
+    # compute_overlap_stats and compute_min_surface_distance on full masks.
+    spacing_array = np.asarray(spacing, dtype=np.float32)
+    voxels_a, surface_a = _voxel_counts_and_surfaces(component_map_a, spacing_array)
+    voxels_b, surface_b = _voxel_counts_and_surfaces(component_map_b, spacing_array)
+    both = (component_map_a > 0) & (component_map_b > 0)
+    pair_ids, pair_counts = np.unique(
+        np.stack([component_map_a[both], component_map_b[both]]), axis=1, return_counts=True
+    )
+    intersections = {
+        (int(a), int(b)): int(n) for (a, b), n in zip(pair_ids.T, pair_counts)
+    }
+
     for _, row_a in props_a.iterrows():
         id_a = int(row_a["component_id"])
-        mask_a = get_component_mask(component_map_a, id_a)
 
         for _, row_b in props_b.iterrows():
             id_b = int(row_b["component_id"])
-            mask_b = get_component_mask(component_map_b, id_b)
-            overlap_stats = compute_overlap_stats(mask_a, mask_b)
+            intersection = intersections.get((id_a, id_b), 0)
+            volume_a_vox, volume_b_vox = voxels_a[id_a], voxels_b[id_b]
+            overlap_stats = {
+                "intersection_voxels": intersection,
+                "dice": float(2.0 * intersection / (volume_a_vox + volume_b_vox)),
+                "overlap_ratio_a": float(intersection / volume_a_vox),
+                "overlap_ratio_b": float(intersection / volume_b_vox),
+            }
             centroid_distance = compute_centroid_distance(row_a, row_b)
-            surface_distance = compute_min_surface_distance(
-                mask_a,
-                mask_b,
-                spacing=spacing,
-            )
+            surface_distance = float(cdist(surface_a[id_a], surface_b[id_b]).min())
             volume_a = float(row_a["volume_mm3"])
             volume_b = float(row_b["volume_mm3"])
 
