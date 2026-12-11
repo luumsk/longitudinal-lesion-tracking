@@ -1,2 +1,0 @@
-patient_id,timepoint_a,timepoint_b,num_matches,num_disappeared,num_new,disappeared_component_ids,new_component_ids
-P5,T1,T2,10,14,3,"[3, 5, 6, 7, 8, 10, 12, 13, 16, 17, 18, 20, 22, 23]","[1, 5, 9]"

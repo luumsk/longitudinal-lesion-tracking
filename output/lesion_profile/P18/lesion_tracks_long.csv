@@ -1,4 +1,0 @@
-patient_id,global_lesion_id,timepoint,component_id,volume_mm3,event
-P18,P18_L0001,T1,1,557.0,new
-P18,P18_L0002,T1,2,89.0,new
-P18,P18_L0003,T1,3,124.0,new

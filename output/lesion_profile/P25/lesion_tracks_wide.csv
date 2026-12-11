@@ -1,7 +1,0 @@
-patient_id,global_lesion_id,T1_component_id,T1_volume_mm3
-P25,P25_L0001,1,620.0
-P25,P25_L0002,2,1020.0
-P25,P25_L0003,3,134.0
-P25,P25_L0004,4,312.0
-P25,P25_L0005,5,64.0
-P25,P25_L0006,6,315.0
