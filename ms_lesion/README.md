@@ -1,5 +1,7 @@
 # MS lesion tracking
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25095312.svg)](https://doi.org/10.5281/zenodo.25095312)
+
 Follows each multiple sclerosis lesion of a patient across follow-up timepoints, as in the
 MSLesSeg dataset (timepoints `T1`, `T2`, `T3`, ...).
 Input: one binary lesion mask per timepoint. Output: one track per lesion with its volume and a change label at every timepoint,

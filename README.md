@@ -1,5 +1,7 @@
 # Brain tumor and MS lesion tracking
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25095312.svg)](https://doi.org/10.5281/zenodo.25095312)
+
 Follows each lesion of a patient across follow-up MRI scans and measures its volume at every scan.
 The repository has two tools, each in its own folder with its own README:
 
