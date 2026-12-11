@@ -70,9 +70,45 @@ unzip MSLesSeg_lesion_tracking_results.zip -d output     # -> output/lesion_trac
 
 [ms_lesion/README.md](ms_lesion/README.md#how-to-read-the-outputs) explains how to read them.
 
+## Citation
+
+If you use the MS lesion results, please cite the Zenodo record:
+
+> Luu, M. S. K. (2026). *Longitudinal tracking and profiling of multiple sclerosis lesions in the MSLesSeg training set*
+> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25095312
+
+```bibtex
+@dataset{luu_2026_mslesseg_tracking,
+  author    = {Luu, Minh Sao Khue},
+  title     = {Longitudinal tracking and profiling of multiple sclerosis lesions in the MSLesSeg training set},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25095312},
+  url       = {https://doi.org/10.5281/zenodo.25095312}
+}
+```
+
+and the MSLesSeg dataset they are derived from:
+
+> Guarnera, F., Rondinella, A., Crispino, E., Russo, G., Di Lorenzo, C., Maimone, D., Pappalardo, F., Battiato, S. (2025).
+> *MSLesSeg: baseline and benchmarking of a new Multiple Sclerosis Lesion Segmentation dataset* [Data set]. figshare.
+> https://doi.org/10.6084/m9.figshare.27919209.v1
+
+```bibtex
+@dataset{guarnera_2025_mslesseg,
+  author    = {Guarnera, Francesco and Rondinella, Alessia and Crispino, Elena and Russo, Giulia and
+               Di Lorenzo, Clara and Maimone, Davide and Pappalardo, Francesco and Battiato, Sebastiano},
+  title     = {{MSLesSeg}: baseline and benchmarking of a new Multiple Sclerosis Lesion Segmentation dataset},
+  year      = {2025},
+  publisher = {figshare},
+  doi       = {10.6084/m9.figshare.27919209.v1},
+  url       = {https://doi.org/10.6084/m9.figshare.27919209.v1}
+}
+```
+
 ## License
 
 Code: MIT, see [LICENSE](LICENSE).
 The MS results on Zenodo and the MS figures in `assets/` are derived from the MSLesSeg dataset
 ([doi:10.6084/m9.figshare.27919209](https://doi.org/10.6084/m9.figshare.27919209), CC BY 4.0) and are shared under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); please cite MSLesSeg when you use them.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); please cite MSLesSeg when you use them (see [Citation](#citation)).

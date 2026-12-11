@@ -241,7 +241,8 @@ These results are derived from the MSLesSeg dataset (Guarnera et al., 2025,
 [doi:10.6084/m9.figshare.27919209](https://doi.org/10.6084/m9.figshare.27919209)), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are shared under the same licence: the lesion masks were
 split into connected lesions, tracked over time and measured; the images and masks themselves are not included.
-If you use them, please cite the MSLesSeg dataset and paper as well as the Zenodo record ([doi:10.5281/zenodo.25095312](https://doi.org/10.5281/zenodo.25095312)).
+If you use them, please cite the Zenodo record ([doi:10.5281/zenodo.25095312](https://doi.org/10.5281/zenodo.25095312))
+and the MSLesSeg dataset: see [Citation](../README.md#citation) for the references and BibTeX.
 
 `lesion_profile.py` uses 6-connectivity by default, so `lesion_id`, volume, contrast and sharpness are the same
 as in the SmallLesionMRI lesion profile. The clusters depend on which lesions are in the run, so run all patients together
